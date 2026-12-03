@@ -1,0 +1,207 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
+  <title>G0339: DISGUISE RUN</title>
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+  <div id="app">
+    <div id="game-wrapper">
+      <canvas id="game-canvas" width="960" height="540"></canvas>
+
+      <!-- In-Game HUD Overlay -->
+      <div id="hud" class="hidden">
+        <div class="hud-top">
+          <div class="hud-group hud-left">
+            <div class="hud-pill" id="hud-level" title="Current Level">L1: Training Room</div>
+            <div class="hud-pill hud-lives" id="hud-lives" title="Lives Remaining">
+              <span class="heart">♥</span><span class="heart">♥</span><span class="heart">♥</span>
+            </div>
+            <div class="hud-pill hud-disguise" id="hud-disguise" title="Current Disguise">🎭 Guard</div>
+            <div class="hud-pill hud-keys hidden" id="hud-keys" title="Collected Keycards"></div>
+          </div>
+
+          <div class="hud-group hud-center">
+            <div class="hud-pill hud-timer" id="hud-timer">00:00</div>
+            <div class="hud-pill hud-score" id="hud-score">SCORE 0</div>
+            <div class="hud-pill hud-coins" id="hud-coins">🪙 0/0</div>
+          </div>
+
+          <div class="hud-group hud-right">
+            <button class="icon-btn" id="btn-touch-toggle" title="Toggle Touch Controls" aria-label="Toggle Touch Controls">📱</button>
+            <button class="icon-btn" id="btn-mute" title="Toggle Sound (M)" aria-label="Toggle Sound">🔊</button>
+            <button class="icon-btn" id="btn-restart-hud" title="Restart Level (R)" aria-label="Restart Level">↻</button>
+            <button class="icon-btn" id="btn-pause" title="Pause (P / Esc)" aria-label="Pause Game">⏸</button>
+          </div>
+        </div>
+
+        <!-- Disguise Bar -->
+        <div class="hud-disguise-bar" id="disguise-bar">
+          <button class="disguise-btn active" data-disguise="guard" title="Guard Disguise (Key 1)">
+            <span class="key-badge">1</span>
+            <span class="disguise-swatch swatch-guard"></span>
+            <span class="disguise-name">Guard</span>
+          </button>
+          <button class="disguise-btn" data-disguise="worker" title="Worker Disguise (Key 2)">
+            <span class="key-badge">2</span>
+            <span class="disguise-swatch swatch-worker"></span>
+            <span class="disguise-name">Worker</span>
+          </button>
+          <button class="disguise-btn" data-disguise="scientist" title="Scientist Disguise (Key 3)">
+            <span class="key-badge">3</span>
+            <span class="disguise-swatch swatch-scientist"></span>
+            <span class="disguise-name">Scientist</span>
+          </button>
+          <button class="disguise-btn" data-disguise="delivery" title="Delivery Disguise (Key 4)">
+            <span class="key-badge">4</span>
+            <span class="disguise-swatch swatch-delivery"></span>
+            <span class="disguise-name">Delivery</span>
+          </button>
+        </div>
+
+        <!-- Mobile / Touch Controls -->
+        <div id="touch-controls" class="hidden">
+          <div class="touch-left">
+            <button class="touch-btn touch-move" id="touch-left" aria-label="Move Left">◀</button>
+            <button class="touch-btn touch-move" id="touch-right" aria-label="Move Right">▶</button>
+          </div>
+          <div class="touch-right">
+            <button class="touch-btn touch-action" id="touch-down" aria-label="Drop Down">▼</button>
+            <button class="touch-btn touch-jump" id="touch-jump" aria-label="Jump">▲</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Main Menu Screen -->
+      <div id="screen-menu" class="overlay-screen">
+        <div class="menu-card">
+          <div class="game-code">G0339 • STEALTH ACTION</div>
+          <h1 class="game-title">DISGUISE RUN</h1>
+          <p class="game-subtitle">Switch disguises on the fly, fool the guards, dodge security cameras, and reach the exit!</p>
+
+          <div class="disguise-preview-row">
+            <div class="preview-chip"><span class="dot swatch-guard"></span>1. Guard</div>
+            <div class="preview-chip"><span class="dot swatch-worker"></span>2. Worker</div>
+            <div class="preview-chip"><span class="dot swatch-scientist"></span>3. Scientist</div>
+            <div class="preview-chip"><span class="dot swatch-delivery"></span>4. Delivery</div>
+          </div>
+
+          <div class="menu-buttons">
+            <button class="btn btn-primary btn-lg" id="btn-play">▶ PLAY</button>
+            <button class="btn btn-secondary" id="btn-level-select">🗺 LEVEL SELECT</button>
+            <button class="btn btn-secondary" id="btn-how-to">❓ HOW TO PLAY</button>
+          </div>
+
+          <div class="menu-footer">
+            <button class="btn btn-ghost" id="btn-menu-sound">🔊 Sound: ON</button>
+            <button class="btn btn-ghost btn-danger-text" id="btn-reset-save">🗑 Reset Progress</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Level Selection Screen -->
+      <div id="screen-levels" class="overlay-screen hidden">
+        <div class="panel-card panel-wide">
+          <div class="panel-header">
+            <h2>SELECT MISSION</h2>
+            <div class="total-stars" id="total-stars-label">★ 0 / 15</div>
+          </div>
+          <div class="levels-grid" id="levels-grid"></div>
+          <div class="panel-actions">
+            <button class="btn btn-secondary" id="btn-levels-back">◀ BACK TO MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- How to Play Screen -->
+      <div id="screen-howto" class="overlay-screen hidden">
+        <div class="panel-card">
+          <h2>HOW TO PLAY</h2>
+          <div class="howto-grid">
+            <div class="howto-box">
+              <h3>🕵️ Disguise Stealth</h3>
+              <p>Each guard displays a <strong>required disguise badge</strong> above their head. Match their disguise using keys <strong>1–4</strong> (or tap the disguise bar) before entering their vision cone!</p>
+            </div>
+            <div class="howto-box">
+              <h3>📹 Cameras & Hazards</h3>
+              <p><strong>Security cameras</strong> spot ANY disguise—wait for their sweep or hit a <strong>Terminal Switch</strong> to shut them down. Avoid red laser beams and collect <strong>Keycards</strong> for locked doors.</p>
+            </div>
+            <div class="howto-box">
+              <h3>🎮 Controls</h3>
+              <ul>
+                <li><strong>Move:</strong> Arrow Keys or A / D</li>
+                <li><strong>Jump:</strong> Space, W, or Up Arrow</li>
+                <li><strong>Drop Through Platform:</strong> S or Down Arrow</li>
+                <li><strong>Switch Disguise:</strong> Keys 1, 2, 3, 4 (or Q / E)</li>
+                <li><strong>Pause / Restart:</strong> P or Esc / R</li>
+              </ul>
+            </div>
+            <div class="howto-box">
+              <h3>⭐ 3-Star Rating</h3>
+              <ul>
+                <li><strong>★ 1 Star:</strong> Reach the Exit</li>
+                <li><strong>★ 2 Stars:</strong> 60%+ Coins &amp; 2+ Lives left</li>
+                <li><strong>★ 3 Stars:</strong> 85%+ Coins &amp; All 3 Lives left</li>
+              </ul>
+            </div>
+          </div>
+          <div class="panel-actions">
+            <button class="btn btn-primary" id="btn-howto-back">GOT IT!</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Pause Screen -->
+      <div id="screen-pause" class="overlay-screen hidden">
+        <div class="panel-card panel-compact">
+          <h2>PAUSED</h2>
+          <p class="muted-text" id="pause-level-label">Level 1: Training Room</p>
+          <div class="menu-buttons">
+            <button class="btn btn-primary" id="btn-resume">▶ RESUME</button>
+            <button class="btn btn-secondary" id="btn-pause-restart">↻ RESTART LEVEL</button>
+            <button class="btn btn-secondary" id="btn-pause-levels">🗺 LEVEL SELECT</button>
+            <button class="btn btn-ghost" id="btn-pause-menu">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Win Screen -->
+      <div id="screen-win" class="overlay-screen hidden">
+        <div class="panel-card panel-compact">
+          <div class="badge-banner badge-win" id="win-banner">MISSION COMPLETE!</div>
+          <h2 id="win-level-title">Training Room</h2>
+          <div class="stars-display" id="win-stars">
+            <span class="star">★</span><span class="star">★</span><span class="star">★</span>
+          </div>
+          <div class="stats-list" id="win-stats"></div>
+          <p class="star-hint" id="win-star-hint"></p>
+          <div class="menu-buttons">
+            <button class="btn btn-primary" id="btn-next-level">NEXT LEVEL ▶</button>
+            <button class="btn btn-secondary" id="btn-win-replay">↻ REPLAY</button>
+            <button class="btn btn-secondary" id="btn-win-levels">🗺 LEVEL SELECT</button>
+            <button class="btn btn-ghost" id="btn-win-menu">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Game Over Screen -->
+      <div id="screen-gameover" class="overlay-screen hidden">
+        <div class="panel-card panel-compact">
+          <div class="badge-banner badge-fail">MISSION FAILED</div>
+          <h2 id="gameover-reason">Detected by Guard!</h2>
+          <p class="muted-text" id="gameover-stats">Score: 0</p>
+          <div class="menu-buttons">
+            <button class="btn btn-primary" id="btn-retry">↻ TRY AGAIN</button>
+            <button class="btn btn-secondary" id="btn-gameover-levels">🗺 LEVEL SELECT</button>
+            <button class="btn btn-ghost" id="btn-gameover-menu">🏠 MAIN MENU</button>
+          </div>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <script src="game.js"></script>
+</body>
+</html>
