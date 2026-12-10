@@ -18,3 +18,14 @@ A 2D stealth adventure game where players navigate challenges using strategy and
 - New obstacles
 - Improved animations
 - Better gameplay experience
+## Controls
+
+| Key | Action |
+|---|---|
+| Arrow Keys | Move the player |
+| WASD | Alternative movement |
+| Spacebar | Special action |
+| P | Pause the game |
+
+## Gameplay Objective
+Explore the levels, avoid obstacles, and complete the adventure.
