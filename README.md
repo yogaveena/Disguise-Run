@@ -35,3 +35,12 @@ A 2D stealth adventure game where players navigate challenges using strategy and
 
 ## Gameplay Objective
 Explore the levels, avoid obstacles, and complete the adventure.
+
+🎨 Game Design Principles
+
+- Simple and intuitive controls.
+- Clear gameplay objectives.
+- Engaging visual presentation.
+- Progressive challenge design.
+- Smooth player interaction.
+- Focus on an enjoyable gaming experience.
