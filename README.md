@@ -52,3 +52,11 @@ Explore the levels, avoid obstacles, and complete the adventure.
 - Opportunities for strategic thinking.
 - Engaging level progression.
 - Designed for an enjoyable browser gaming experience.
+
+🏆 Level Progression
+
+- Progressive gameplay challenges.
+- Increasing difficulty across stages.
+- New objectives to explore.
+- Opportunities to improve player strategies.
+- A rewarding gameplay journey.
