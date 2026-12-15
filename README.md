@@ -44,3 +44,11 @@ Explore the levels, avoid obstacles, and complete the adventure.
 - Progressive challenge design.
 - Smooth player interaction.
 - Focus on an enjoyable gaming experience.
+
+- ⭐ Player Experience
+
+- Easy-to-understand gameplay.
+- Interactive disguise challenges.
+- Opportunities for strategic thinking.
+- Engaging level progression.
+- Designed for an enjoyable browser gaming experience.
