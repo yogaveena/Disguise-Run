@@ -60,3 +60,13 @@ Explore the levels, avoid obstacles, and complete the adventure.
 - New objectives to explore.
 - Opportunities to improve player strategies.
 - A rewarding gameplay journey.
+
+🌐 Browser Compatibility
+
+Disguise Run is designed as a browser-based game.
+
+- Accessible through a modern web browser.
+- Uses HTML, CSS and JavaScript.
+- No separate game installation required.
+- Designed for a smooth browsing experience.
+- Supports easy access through the published game page.
