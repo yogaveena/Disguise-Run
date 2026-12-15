@@ -110,3 +110,11 @@ Disguise Run is designed as a browser-based game.
 - Learning interactive web development.
 - Understanding Git and GitHub workflows.
 - Gaining experience in browser-based game development.
+✨ Game Highlights
+
+- Creative disguise-based concept.
+- Interactive browser gameplay.
+- Engaging visual elements.
+- Challenging player objectives.
+- Simple and user-friendly interface.
+- Built with modern web technologies.
