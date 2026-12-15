@@ -19,7 +19,13 @@ A 2D stealth adventure game where players navigate challenges using strategy and
 - Improved animations
 - Better gameplay experience
 ## Controls
+🎭 Character & Disguise System
 
+- Disguise-based gameplay mechanics.
+- Strategic character interactions.
+- Creative approaches to completing challenges.
+- Engaging player experience.
+- Interactive game environment.
 | Key | Action |
 |---|---|
 | Arrow Keys | Move the player |
