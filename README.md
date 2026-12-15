@@ -126,3 +126,19 @@ Disguise Run is designed as a browser-based game.
 - Improve game responsiveness.
 - Introduce additional interactive features.
 - Maintain and refine the overall experience.
+
+🏁 Project Completion
+
+Disguise Run is a creative browser-based game developed using HTML, CSS, and JavaScript.
+
+This project demonstrates:
+
+- Front-end web development skills.
+- Interactive gameplay concepts.
+- Creative game design.
+- Problem-solving and logical thinking.
+- Practical GitHub project management.
+
+Thank you for playing Disguise Run! 🎮
+
+Designed with creativity, developed with passion.
