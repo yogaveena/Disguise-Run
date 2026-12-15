@@ -78,3 +78,11 @@ Disguise Run is designed as a browser-based game.
 - Develop creative gameplay mechanics.
 - Build a user-friendly gaming experience.
 - Demonstrate front-end development concepts.
+
+⚙️ Technical Overview
+
+- HTML structures the game interface.
+- CSS handles styling and visual presentation.
+- JavaScript manages gameplay logic.
+- Interactive elements improve player engagement.
+- The project follows a simple web development structure.
