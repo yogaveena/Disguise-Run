@@ -70,3 +70,11 @@ Disguise Run is designed as a browser-based game.
 - No separate game installation required.
 - Designed for a smooth browsing experience.
 - Supports easy access through the published game page.
+🎯 Project Goals
+
+- Create an engaging browser-based game.
+- Explore interactive game development.
+- Improve JavaScript programming skills.
+- Develop creative gameplay mechanics.
+- Build a user-friendly gaming experience.
+- Demonstrate front-end development concepts.
