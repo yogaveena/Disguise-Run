@@ -102,3 +102,11 @@ Disguise Run is designed as a browser-based game.
 - Test interactive elements.
 - Improve the overall user experience.
 - Publish the project using GitHub Pages.
+📚 Learning Outcomes
+
+- Understanding HTML page structure.
+- Practising CSS styling techniques.
+- Improving JavaScript programming skills.
+- Learning interactive web development.
+- Understanding Git and GitHub workflows.
+- Gaining experience in browser-based game development.
