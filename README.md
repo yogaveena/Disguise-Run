@@ -118,3 +118,11 @@ Disguise Run is designed as a browser-based game.
 - Challenging player objectives.
 - Simple and user-friendly interface.
 - Built with modern web technologies.
+🗺️ Project Roadmap
+
+- Continue improving gameplay mechanics.
+- Explore new disguise challenges.
+- Enhance visual effects and animations.
+- Improve game responsiveness.
+- Introduce additional interactive features.
+- Maintain and refine the overall experience.
