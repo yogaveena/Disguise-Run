@@ -86,3 +86,11 @@ Disguise Run is designed as a browser-based game.
 - JavaScript manages gameplay logic.
 - Interactive elements improve player engagement.
 - The project follows a simple web development structure.
+
+♿ Accessibility & Usability
+
+- Simple and understandable interface.
+- Clear visual instructions.
+- Easy-to-follow gameplay structure.
+- User-friendly navigation.
+- Designed for an accessible gaming experience.
